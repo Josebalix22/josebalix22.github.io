@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thermostat telemetry event",
+  "description": "One control-loop sample sent by a thermostat. Caller-supplied fields only: the store derives categorySlug and created_at itself, so a caller cannot set them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deviceId", "timestamp", "currentTemp", "setPoint", "heatOn", "elapsed"],
+  "properties": {
+    "deviceId": {
+      "description": "Letters, digits, underscore, hyphen. No '#', so a device can never collide with the SUMMARY# partitions.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "timestamp": {
+      "description": "UTC, fixed millisecond format so string order equals time order (the sort key relies on this).",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "currentTemp": { "description": "Degrees Fahrenheit.", "type": "number", "minimum": -40, "maximum": 150 },
+    "setPoint":    { "description": "Degrees Fahrenheit.", "type": "number", "minimum": 35, "maximum": 100 },
+    "heatOn":      { "type": "boolean" },
+    "elapsed":     { "description": "Seconds since the controller started.", "type": "integer", "minimum": 0, "maximum": 2147483647 }
+  }
+}
