@@ -14,4 +14,3 @@ Open `index.html` (published via GitHub Pages) for the portfolio, starting with 
 
 Run: `cd enhanced && python -m pytest tests -v` (needs `pytest`, `jsonschema`), and `cd enhanced/thermostat-scheduler && python -m pytest`.
 
-Generative AI use is acknowledged in the self-assessment and Milestone 4 narrative.
